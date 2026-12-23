@@ -1404,3 +1404,19 @@ jmp
 {"name":"mmap","swi":128,"num":90}
 EOF
 RUN
+
+NAME=/P similar blocks
+FILE=malloc://64
+CMDS=<<EOF
+e scr.color=0
+wx 41414141
+b 16
+/P 1 @ 0
+EOF
+EXPECT=<<EOF
+0x00000000   16/16 100%  0xffffffffffffffff 000 00fa |##################################################
+0x00000010   12/16  75%  0xffffffffffffffff 000 00bb |######################################
+0x00000020   12/16  75%  0xffffffffffffffff 000 00bb |######################################
+0x00000030   12/16  75%  0xffffffffffffffff 000 00bb |######################################
+EOF
+RUN

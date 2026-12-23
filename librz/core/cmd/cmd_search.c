@@ -1239,7 +1239,9 @@ static void search_similar_pattern_in(RzCore *core, int count, ut64 from, ut64 t
 			if (!strbuf) {
 				RZ_LOG_ERROR("Cannot generate vertical histogram\n");
 			} else {
-				rz_cons_print(core->cons, rz_strbuf_drain(strbuf));
+				char *hist = rz_strbuf_drain(strbuf);
+				rz_cons_print(core->cons, hist);
+				free(hist);
 			}
 		}
 		addr += core->blocksize;
