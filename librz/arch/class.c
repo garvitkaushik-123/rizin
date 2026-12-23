@@ -801,6 +801,7 @@ RZ_API RzAnalysisClassErr rz_analysis_class_method_set(RzAnalysis *analysis, con
 RZ_API RzAnalysisClassErr rz_analysis_class_method_rename(RzAnalysis *analysis, const char *class_name, const char *old_meth_name, const char *new_meth_name) {
 	RzAnalysisMethod meth;
 	if (rz_analysis_class_method_get(analysis, class_name, old_meth_name, &meth) == RZ_ANALYSIS_CLASS_ERR_SUCCESS) {
+		free(meth.real_name);
 		meth.real_name = rz_str_dup(new_meth_name);
 		rz_analysis_class_method_set(analysis, class_name, &meth);
 		rz_analysis_class_method_fini(&meth);
